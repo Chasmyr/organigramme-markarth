@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Organigramme de la cour du Jarl</title>
+<meta name="claude:search" content="Organigramme de la cour du Jarl, classé par pôle puis par rang. On peut chercher un nom ou un poste et afficher un seul pôle. Répertoire de postes d’un jeu de rôle, présenté en cartes.">
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#17211a;--soft:#5c685e;--line:#e1e5dd;--accent:#285c3a;--sur:#fff;--or:#94732a;--rouge:#a12f22;--fond:#fbe9e6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1511;--card:#171f19;--ink:#e9eee8;--soft:#98a69b;--line:#29342c;--accent:#86c79a;--sur:#0f1511;--or:#d5b56b;--rouge:#f29384;--fond:#3a1f1b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1511;--card:#171f19;--ink:#e9eee8;--soft:#98a69b;--line:#29342c;--accent:#86c79a;--sur:#0f1511;--or:#d5b56b;--rouge:#f29384;--fond:#3a1f1b;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:40px 20px 64px}
+h1{margin:0;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;letter-spacing:-.02em}
+.sous{margin:6px 0 28px;color:var(--soft)}
+.head,.head nav{display:flex;flex-wrap:wrap;gap:12px}
+.head{margin-bottom:32px}
+.head div{flex:1 1 220px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--soft);font-size:.85rem}
+.head nav{display:contents}
+.head b{display:block;color:var(--ink);font-size:1.15rem}
+.head>div:first-child{border-color:var(--or);box-shadow:inset 0 3px var(--or)}
+.head .libre{background:var(--fond);border-color:transparent}
+.head .libre b{color:var(--rouge)}
+.outils{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.outils input{flex:1 1 240px}
+input,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px}
+button{cursor:pointer;font-weight:500}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#png{background:var(--accent);border-color:var(--accent);color:var(--sur)}
+#voir{color:var(--rouge);background:var(--fond);border-color:transparent}
+#poles{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+#poles button{border-radius:99px;padding:5px 14px;font-size:.88rem}
+#poles button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#etat:empty{display:none}
+#liste{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:24px}
+#liste ul{padding-left:18px;columns:2 260px}
+.grid{columns:3 320px;column-gap:16px}
+section{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+h2{margin:0;font-size:1.1rem}
+h3{margin:18px 0 4px;font-size:.8rem;font-weight:600;color:var(--or)}
+dl{margin:0}
+dl div{padding:9px 0;border-top:1px solid var(--line)}
+dt{color:var(--soft);font-size:.82rem}
+dd{margin:0;font-weight:600}
+dd.vide{display:inline-block;margin-top:2px;padding:1px 10px;border-radius:99px;background:var(--fond);color:var(--rouge);font-size:.82rem}
+[hidden]{display:none!important}
+.head{display:block;max-width:560px;margin:0 auto 36px;text-align:center}
+.head>div:first-child{width:calc(50% - 8px);margin:0 auto;position:relative}
+.head>div:first-child::after{content:"";position:absolute;left:calc(50% - 1px);top:100%;height:18px;border-left:2px solid var(--or)}
+.head nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px;position:relative}
+.head nav::before{content:"";position:absolute;left:calc(25% - 4px);right:calc(25% - 4px);top:-18px;border-top:2px solid var(--or)}
+.head nav>div{position:relative}
+.head nav>div::before{content:"";position:absolute;left:calc(50% - 1px);bottom:100%;height:18px;border-left:2px solid var(--or)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<main>
+<h1>Cour du Jarl de Markarth</h1>
+<p class="sous">Organigramme de la châtellerie de la Crevasse</p>
+<div class="head">
+<div><b>Brisgard Rouge-Sang</b>Jarl (rang I)</div>
+<nav><div class="libre"><b>Poste à pourvoir</b>Chambellan (rang II)</div><div><b>Victoria Rouge-Sang</b>Jarlskona (rang II)</div></nav>
+</div>
+<div class="outils"><input id="q" type="search" placeholder="Chercher un nom ou un poste" aria-label="Chercher un nom ou un poste"><button id="ranger"></button><button id="voir" aria-expanded="false"></button><button id="png" hidden>Exporter en PNG</button></div>
+<p id="etat" role="status"></p>
+<div id="liste" hidden></div>
+<nav id="poles" aria-label="Pôles"></nav>
+<div class="grid" id="grid"></div>
+<p id="rien" hidden>Aucun résultat. Essayez un autre nom ou affichez tous les pôles.</p>
+</main>
+<script>
+// Un poste par ligne : "rang|fonction|nom1;nom2" (nom vide = à renseigner)
+const V="À pourvoir";
+const data={
+"Chancellerie":["3|Chancelier·ère|Az’Ylliz","4|Vice-chancelier·ère|"],
+"Intendance":["3|Intendant·e|Torsteinn Pierre-né","4|Régisseur·se|Beeko Bretaneesh"],
+"Diplomatie":["3|Haut Diplomate|Meran’as","4|Diplomate|Aebonius Aurelius;Kernn Sang-d’Argent;Strativia Vero;Teluzadh Saren","5|Émissaire|Morthus Valérius"],
+"Sécurité et armée":["3|Commandant·e|Uramok Grul","4|Capitaine|Sazz;Roldran Preste-Brise","6|Hersir|Albon Larin;Ve'Zargo","6|Ulfhendar|Nareth Morvayn.K;Lucian Vici;Rorik Halvarsen;Skeldan Ombre-fer;Xune Verdann","6|Gardes|Poste pourvu","6|Recrues|Poste pourvu"],
+"Trésorerie":["3|Argentier|","4|Trésorier·ère|","4|Prévôt des marchands|Aslak du Marais","5|Banquier|Ylfrad Sang d’Argent","6|Responsable de guichet|","6|Employés|"],
+"Thanneries":["3|Thanne de Rorikbourg|Don'Quixiotéë Vaassaad","3|Thanne de Folpertuis|Silarn Kregg","4|Huskarl de Rorikbourg|Silence","4|Intendant de Rorikbourg|Gobe-la-mouche","4|Huskarl de Folpertuis|Zog gro-akul","4|Intendant de Folpertuis|Morgan Ryon","4|Diplomate de Folpertuis|Jokart Loha","5|Bannerets de Thanes|Poste pourvu"],
+"Garde du Jarl":["4|Huskarl|Kahïr V Irtsa","4|Chevaliers|Kazaan;Ydriss Al-Basir;Yusuf Al-Basir;Ji'saha;Mi'moon"],
+"Événementiel":["4|Maîtresse de cérémonie|Syldill Kaelin","5|Barde|S’khiir le Buveur de Lait","5|Pourvoyeurs de bonheur|"],
+"Rôles de la cour":["3|Mage de cour|Marlog Aigrefeux","4|Prêtre de cour|Marv Ametis","5|Enchanteur|Caius Bonumalus","5|Cuisiniers|Dior;Gordon Ramses","5|Scribe|"]
+};
+const rangs={3:"Haut conseil (rang III)",4:"Conseil (rang IV)",5:"Serviteurs de la cour (rang V)",6:"Serviteurs de la châtellerie (rang VI)"};
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f’']/g,"").toLowerCase();
+let actif="Tous";
+const q=document.getElementById("q"),grid=document.getElementById("grid"),nav=document.getElementById("poles");
+["Tous",...Object.keys(data)].forEach(p=>{
+const b=document.createElement("button");b.textContent=p;
+b.onclick=()=>{actif=p;rendu()};nav.append(b);
+});
+const tous=Object.entries(data).flatMap(([p,ls])=>ls.map(l=>{const [r,f,n]=l.split("|");return{p,r,f,n}}));
+const libres=[{f:"Chambellan",p:"Direction",r:"2"},...tous.filter(x=>!x.n)];
+let parRang=false;
+const $=id=>document.getElementById(id);
+function rendu(){
+const t=norm(q.value.trim());
+[...nav.children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===actif));
+$("ranger").textContent=parRang?"Ranger par pôle":"Ranger par rang";
+const vus=tous.filter(x=>(actif==="Tous"||x.p===actif)&&(!t||norm(x.p+" "+x.f+" "+x.n).includes(t)));
+const cle=parRang?"r":"p",sous=parRang?"p":"r";
+const groupes=parRang?Object.keys(rangs):Object.keys(data);
+grid.innerHTML=groupes.map(g=>{
+let dernier,html="";
+vus.filter(x=>x[cle]===g).forEach(x=>{
+if(x[sous]!==dernier){html+=(dernier?"</dl>":"")+"<h3>"+(parRang?x.p:rangs[x.r])+"</h3><dl>";dernier=x[sous]}
+html+="<div><dt>"+x.f+"</dt><dd"+(x.n?"":' class="vide"')+">"+(x.n||V).split(";").join("<br>")+"</dd></div>";
+});
+return html?"<section><h2>"+(parRang?rangs[g]:g)+"</h2>"+html+"</dl></section>":"";
+}).join("");
+$("rien").hidden=!!grid.innerHTML;
+}
+$("ranger").onclick=()=>{parRang=!parRang;rendu()};
+$("voir").textContent=libres.length+" postes à pourvoir";
+$("liste").innerHTML="<ul>"+libres.map(x=>"<li><b>"+x.f+"</b>, "+x.p+" (rang "+["","I","II","III","IV","V","VI"][x.r]+")</li>").join("")+"</ul>";
+$("voir").onclick=()=>{$("liste").hidden=!$("liste").hidden;$("voir").setAttribute("aria-expanded",!$("liste").hidden)};
+
+// Image exportée : une colonne colorée par pôle, une ligne par rang
+function dessin(){
+const G=170,poles=Object.keys(data);
+const couleurs=["#6b4c7a","#855f2c","#2f6276","#8a3b32","#76661f","#4d6b43","#3f4d78","#8c4a6b","#4a5a5e"];
+// Postes placés côte à côte (0 = gauche, 1 = droite)
+const slot={"Thanne de Rorikbourg":0,"Huskarl de Rorikbourg":0,"Intendant de Rorikbourg":0,"Thanne de Folpertuis":1,"Huskarl de Folpertuis":1,"Intendant de Folpertuis":1,"Diplomate de Folpertuis":1,"Trésorier·ère":0,"Prévôt des marchands":1,"Barde":0,"Pourvoyeurs de bonheur":1};
+// Postes placés sous l'autorité de chaque Thane
+const fiefs={"Thanne de Rorikbourg":["Huskarl de Rorikbourg","Intendant de Rorikbourg"],"Thanne de Folpertuis":["Huskarl de Folpertuis","Intendant de Folpertuis","Diplomate de Folpertuis"]};
+const liens={"Vice-chancelier·ère":"Chancelier·ère","Régisseur·se":"Intendant·e","Diplomate":"Haut Diplomate","Émissaire":"Diplomate","Capitaine":"Commandant·e","Hersir":"Capitaine","Ulfhendar":"Hersir","Gardes":"Ulfhendar","Recrues":"Gardes","Trésorier·ère":"Argentier","Prévôt des marchands":"Argentier","Banquier":"Argentier","Responsable de guichet":"Banquier","Employés":"Responsable de guichet","Pourvoyeurs de bonheur":"Maîtresse de cérémonie","Barde":"Maîtresse de cérémonie"};
+const large=p=>tous.some(x=>x.p===p&&x.f in slot);
+let W=G;const col={};
+poles.forEach((p,i)=>{const w=p==="Thanneries"?480:large(p)?416:216;col[p]={x:W,w,c:couleurs[i]};W+=w+24});
+W+=16;
+const haut=x=>50+19*(x.n||"v").split(";").length;
+const txt=(x,y,v,o="")=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" '+o+'>'+v.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</text>';
+const carte=(cx,y,f,n,c)=>{const l=f==="Bannerets de Thanes"?416:184;const noms=(n||"Poste à pourvoir").split(";"),h=50+19*noms.length;
+return '<rect x="'+(cx-l/2)+'" y="'+y+'" width="'+l+'" height="'+h+'" rx="10" fill="'+(n?"#fff":"#fdf1e9")+'" stroke="'+(n?c:"#c4552d")+'" stroke-width="1.5"'+(n?"":' stroke-dasharray="6 4"')+'/>'+txt(cx,y+27,f,'font-weight="bold" fill="'+c+'"')+noms.map((v,i)=>txt(cx,y+50+19*i,v,'fill="'+(n?"#20271f":"#a8431f")+'"'+(n?"":' font-style="italic"'))).join("")};
+let bandes="",cartes="",traits="",y=318;const pos={},bas={};
+Object.keys(rangs).forEach((r,k)=>{
+let h=0;const places=[];
+poles.forEach(p=>{let g=0,d=0;
+tous.filter(x=>x.p===p&&x.r===r).forEach(x=>{
+const o=col[p],s=slot[x.f],th=p==="Thanneries";
+const dy=s===0?g:s===1?d:Math.max(g,d),fin=dy+haut(x)+26;
+if(s!==1)g=fin;if(s!==0)d=fin;
+const ecart=s===undefined?0:(s?1:-1)*(th?116:100);
+places.push({x,o,cx:o.x+o.w/2+ecart+(th?8:0),dy});
+});h=Math.max(h,g,d)});
+h+=22;
+const [titre,num]=rangs[r].split(" (");
+bandes+='<rect x="16" y="'+y+'" width="'+(W-32)+'" height="'+h+'" rx="14" fill="'+(k%2?"#e4e6df":"#dadfd5")+'"/>'+txt(90,y+36,"Rang "+num.slice(0,-1).replace("rang ",""),'font-family="Georgia,serif" font-size="18" font-weight="bold"')+titre.replace(" de la ","|de la ").split("|").map((v,i)=>txt(90,y+58+17*i,v,'fill="#596256"')).join("");
+places.forEach(q=>{const cy=y+24+q.dy,hh=haut(q.x);
+pos[q.x.f]={cx:q.cx,y:cy,bas:cy+hh};bas[q.x.p]=Math.max(bas[q.x.p]||0,cy+hh);
+cartes+=carte(q.cx,cy,q.x.f,q.x.n,q.o.c)});
+y+=h+10;
+});
+Object.entries(liens).forEach(([e,c])=>{const a=pos[e],b=pos[c];if(a&&b)traits+='<path d="M'+a.cx+' '+a.y+'V'+(a.y-12)+'H'+b.cx+'V'+(b.bas+2)+'" fill="none" stroke="#5d665a" stroke-width="2" stroke-linejoin="round"/><circle cx="'+b.cx+'" cy="'+(b.bas+3)+'" r="4" fill="#5d665a"/>'});
+let fonds="";
+Object.entries(fiefs).forEach(([t,membres])=>{const a=pos[t];membres.forEach(n=>{const b=pos[n];
+traits+='<path d="M'+(a.cx-92)+' '+(a.y+35)+'H'+(a.cx-108)+'V'+(b.y+35)+'H'+(b.cx-92)+'" fill="none" stroke="#5d665a" stroke-width="2"/>'})});
+poles.forEach(p=>{const o=col[p];
+fonds+='<rect x="'+o.x+'" y="250" width="'+o.w+'" height="'+(bas[p]+20-250)+'" rx="16" fill="'+o.c+'" fill-opacity=".14"/><rect x="'+o.x+'" y="250" width="'+o.w+'" height="48" rx="16" fill="'+o.c+'"/>'+txt(o.x+o.w/2,280,p,'fill="#fff" font-family="Georgia,serif" font-size="17"')});
+Object.keys(fiefs).forEach(t=>{const a=pos[t];
+fonds+='<rect x="'+(a.cx-118)+'" y="'+(a.y-10)+'" width="220" height="'+(bas["Thanneries"]-haut({n:"v"})-a.y)+'" rx="12" fill="#fff" fill-opacity=".5"/>'});
+const m=W/2;
+const tete=(y,f,n,m=W/2,v=n==="Poste à pourvoir")=>'<rect x="'+(m-130)+'" y="'+y+'" width="260" height="72" rx="12" fill="'+(v?"#fdf1e9":"#2b332c")+'" stroke="'+(v?"#c4552d":"#c9a457")+'" stroke-width="2.5"'+(v?' stroke-dasharray="7 5"':"")+'/>'+txt(m,y+30,f,'fill="'+(v?"#a8431f":"#e4c67e")+'" font-weight="bold"')+txt(m,y+54,n,'fill="'+(v?"#a8431f":"#fff")+'" font-family="Georgia,serif" font-size="17"');
+return{W,H:y+10,svg:'<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+(y+10)+'" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#20271f"><rect width="100%" height="100%" fill="#f4f5f0"/><text x="40" y="100" font-family="Georgia,serif" font-size="52" fill="#2b332c">Cour du Jarl</text><text x="42" y="134" font-size="18" fill="#596256">Organigramme des postes, rang I à VI</text>'+'<path d="M'+(m-145)+' 136V124H'+(m+145)+'V136M'+m+' 124V112" fill="none" stroke="#c9a457" stroke-width="3"/>'+tete(40,"Jarl · rang I","Brisgard Rouge-Sang")+tete(136,"Chambellan · rang II","Poste à pourvoir",m-145)+tete(136,"Jarlskona · rang II","Victoria Rouge-Sang",m+145)+bandes+fonds+traits+cartes+"</svg>"};
+}
+(async()=>{
+const dl=window.claude?await window.claude.use("downloads"):null;
+$("png").hidden=false;
+// Essaie la meilleure netteté, puis réduit si le navigateur refuse la taille
+async function image(d,k){
+const w=Math.floor(d.W*k),h=Math.floor(d.H*k);
+const img=new Image();
+await new Promise((ok,ko)=>{img.onload=ok;img.onerror=ko;img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(d.svg.replace('width="'+d.W+'" height="'+d.H+'"','width="'+w+'" height="'+h+'" viewBox="0 0 '+d.W+' '+d.H+'"'))});
+const c=document.createElement("canvas");c.width=w;c.height=h;
+const x=c.getContext("2d");x.drawImage(img,0,0);
+if(!x.getImageData(0,0,1,1).data[3])return null;
+return new Promise(ok=>c.toBlob(ok,"image/png"));
+}
+$("png").onclick=async()=>{
+$("etat").textContent="Préparation de l’image…";
+let data=null;
+const d=dessin();
+for(const k of [3,2,Math.sqrt(15e6/(d.W*d.H)),1]){
+try{data=await image(d,k)}catch(e){data=null}
+if(data)break;
+}
+if(!data){$("etat").textContent="Ce navigateur n’a pas pu créer l’image.";return}
+if(!dl){
+// Sans enregistrement direct : on affiche l'image pour un clic droit
+const lecteur=new FileReader();
+lecteur.onload=()=>{
+let vue=$("apercu");
+if(!vue){vue=document.createElement("img");vue.id="apercu";vue.alt="Organigramme exporté";vue.style.cssText="width:100%;display:block;margin-bottom:24px";$("etat").after(vue)}
+vue.src=lecteur.result;
+$("etat").textContent="Faites un clic droit sur l’image (ou un appui long), puis « Enregistrer l’image ».";
+};
+lecteur.readAsDataURL(data);
+return;
+}
+try{
+await dl.save({filename:"organigramme-cour-du-jarl.png",data});
+$("etat").textContent="";
+}catch(e){$("etat").textContent=e.code==="declined"?"":"L’image n’a pas été enregistrée ("+(e.code||"erreur inconnue")+")."}
+};
+})();
+q.oninput=rendu;rendu();
+</script>
+</body>
+</html>
